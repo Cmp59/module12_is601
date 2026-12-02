@@ -50,6 +50,59 @@ GitHub Actions automatically:
 
 ---
 
+## Module 12: User & Calculation REST API Endpoints
+
+**New Features (Module 12):**
+- POST /users/login - Authenticate users with username and password verification
+- GET /calculations - Browse all calculations with optional user_id filtering
+- GET /calculations/{id} - Retrieve a specific calculation by ID
+- POST /calculations - Create new calculation with automatic result computation
+- PUT /calculations/{id} - Update calculation fields (a, b, type, result)
+- DELETE /calculations/{id} - Delete a calculation record
+
+**Running Endpoint Tests:**
+
+```bash
+# Run all endpoint integration tests
+pytest tests/integration/test_endpoints.py -v
+
+# Run with Docker Compose
+docker compose up --build
+docker-compose exec web pytest tests/integration/test_endpoints.py -v
+```
+
+**Manual Testing via OpenAPI:**
+
+1. Start the app: `docker compose up --build`
+2. Open http://localhost:8000/docs
+3. Test endpoints in Swagger UI:
+   - Register user: POST /users with username, email, password
+   - Login: POST /users/login with username and password
+   - Create calculation: POST /calculations with a, b, type, user_id
+   - Browse: GET /calculations
+   - Read: GET /calculations/{id}
+   - Update: PUT /calculations/{id}
+   - Delete: DELETE /calculations/{id}
+
+**Test Coverage:**
+- **Integration Tests**: 9 test cases
+  - User login (success and failure cases)
+  - Calculation CRUD operations (Create, Read, Update, Delete)
+  - Browse/list calculations
+  - Error handling (404 not found, validation errors)
+  - Divide by zero validation
+
+**CI/CD Pipeline:**
+GitHub Actions automatically:
+1. Runs unit and integration tests (all 74 test cases)
+2. Runs security scan (Trivy) on the Docker image
+3. Builds and pushes Docker image to [Docker Hub - cmp59/module12-is601](https://hub.docker.com/r/cmp59/module12-is601) on success
+
+**Docker Hub Repository:**
+Published image: [cmp59/module12-is601](https://hub.docker.com/r/cmp59/module12-is601)
+
+---
+
 # 📦 Project Setup
 
 ---
