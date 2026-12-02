@@ -6,6 +6,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine, URL
 from sqlalchemy.orm import Session
 
+from app.models import Base
+
 
 @lru_cache(maxsize=1)
 def get_engine() -> Engine:
