@@ -80,6 +80,6 @@ jobs:
        with:
          push: true
          tags: |
-           cmp59/module11-is601:latest
-           cmp59/module11-is601:${{ github.sha }}
+           cmp59/module12-is601:latest
+           cmp59/module12-is601:${{ github.sha }}
          platforms: linux/amd64,linux/arm64
